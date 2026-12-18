@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070914">
+<meta name="description" content="ALDA // PROJECT 01 — The Secret Birthday Experience">
+<title>ALDA // PROJECT 01</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+:root{--bg:#070914;--panel:rgba(11,18,37,.82);--cyan:#48f5ff;--pink:#ff3eaa;--purple:#9b72ff;--text:#eafaff;--muted:#8ea4bc;--line:rgba(72,245,255,.25);--glow:0 0 24px rgba(72,245,255,.25)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 15% 15%,rgba(0,220,255,.12),transparent 38%),radial-gradient(ellipse at 85% 70%,rgba(255,30,160,.12),transparent 40%),linear-gradient(135deg,#070914,#090d20 55%,#10091c)}
+#matrix{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.17}
+.scanlines{position:fixed;inset:0;pointer-events:none;z-index:10;background:repeating-linear-gradient(to bottom,transparent 0px,rgba(255,255,255,.018) 1px,transparent 3px);mix-blend-mode:screen}
+.hidden{display:none!important}.screen{min-height:100svh;display:grid;place-items:center;padding:26px}.wrap{width:min(960px,100%);margin:auto}
+.brand{font-family:Orbitron,sans-serif;letter-spacing:.24em;color:var(--cyan);font-size:.72rem;text-transform:uppercase}
+h1,h2,h3{font-family:Orbitron,sans-serif;text-transform:uppercase;line-height:1.15}h1{font-size:clamp(2.2rem,8vw,5.5rem);margin:.6rem 0}h2{font-size:clamp(1.5rem,4vw,2.5rem)}p{font-size:1.18rem;line-height:1.55;color:#c2d4e8}
+.glitch{position:relative;color:#fff;text-shadow:2px 0 var(--pink),-2px 0 var(--cyan);animation:flicker 4s infinite}
+@keyframes flicker{0%,94%,100%{opacity:1}95%{opacity:.72}96%{opacity:1}97%{opacity:.85}}
+.panel{background:var(--panel);border:1px solid var(--line);box-shadow:var(--glow),inset 0 0 35px rgba(72,245,255,.035);backdrop-filter:blur(14px);border-radius:18px;padding:clamp(22px,5vw,42px);position:relative;overflow:hidden}
+.panel:after{content:"";position:absolute;top:0;left:12%;width:76%;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent)}
+.kicker{color:var(--pink);font-family:Orbitron,sans-serif;font-size:.72rem;letter-spacing:.2em}
+.inputline{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+input{min-width:0;flex:1;background:#050a17;border:1px solid rgba(72,245,255,.5);border-radius:8px;padding:16px;color:white;font:600 1.1rem Orbitron;letter-spacing:.35em;outline:none}
+input:focus{box-shadow:0 0 0 3px rgba(72,245,255,.12)}
+button{cursor:pointer;border:1px solid var(--cyan);background:linear-gradient(110deg,rgba(72,245,255,.16),rgba(255,62,170,.12));color:white;padding:13px 20px;border-radius:8px;font:700 .8rem Orbitron;letter-spacing:.1em;transition:.2s}
+button:hover{transform:translateY(-2px);box-shadow:0 0 22px rgba(72,245,255,.28);background:rgba(72,245,255,.2)}
+button.pink{border-color:var(--pink)}button.ghost{border-color:rgba(160,180,210,.4);color:#b8c9dd;background:transparent}
+.error{color:#ff6caa;min-height:24px;margin-top:12px}
+.corner{position:absolute;width:18px;height:18px;border-color:var(--pink);border-style:solid}.tl{top:10px;left:10px;border-width:1px 0 0 1px}.br{bottom:10px;right:10px;border-width:0 1px 1px 0}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px clamp(18px,5vw,55px);border-bottom:1px solid rgba(72,245,255,.15);position:sticky;top:0;background:rgba(7,9,20,.78);backdrop-filter:blur(12px);z-index:5}
+.topbar .brand{font-size:.68rem}.status{font: .65rem Orbitron;color:#8effd4;letter-spacing:.12em}
+main{width:min(1100px,calc(100% - 36px));margin:0 auto;padding:48px 0 90px}
+.hero{text-align:center;padding:50px 10px 65px}.hero .sub{letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font: .8rem Orbitron}
+.hero p{max-width:650px;margin:18px auto 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin:25px 0}
+.card{border:1px solid rgba(72,245,255,.2);background:rgba(9,15,31,.76);padding:22px;border-radius:14px;min-height:150px}
+.card small{font: .65rem Orbitron;color:var(--cyan);letter-spacing:.16em}.card h3{font-size:1rem;margin:12px 0}.card p{font-size:1.02rem;margin:0;color:#9eb2c9}
+.terminal{background:#02060e;border:1px solid rgba(72,245,255,.4);border-radius:12px;overflow:hidden;box-shadow:var(--glow)}
+.termhead{padding:11px 15px;background:rgba(72,245,255,.08);font: .65rem Orbitron;color:var(--cyan);letter-spacing:.14em;display:flex;justify-content:space-between}
+.termout{height:230px;overflow:auto;padding:18px;font: .95rem 'Rajdhani',monospace;color:#a8f9e8;white-space:pre-wrap}
+.termrow{display:flex;border-top:1px solid rgba(72,245,255,.15)}.termrow span{padding:14px;color:var(--pink);font-family:Orbitron}.termrow input{border:0;border-radius:0;background:transparent;letter-spacing:normal;font:1rem Rajdhani;padding:14px}
+.cmds{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.scene{height:300px;display:grid;place-items:center;perspective:850px;overflow:hidden;position:relative}
+.cube{width:130px;height:130px;position:relative;transform-style:preserve-3d;animation:spin 13s linear infinite}
+.cube:hover{animation-duration:4s}
+.face{position:absolute;inset:0;border:2px solid var(--cyan);background:rgba(72,245,255,.07);box-shadow:inset 0 0 35px rgba(72,245,255,.12),0 0 20px rgba(72,245,255,.2);display:grid;place-items:center;font: .8rem Orbitron;color:white;text-shadow:0 0 12px var(--cyan)}
+.front{transform:translateZ(65px)}.back{transform:rotateY(180deg) translateZ(65px)}.right{transform:rotateY(90deg) translateZ(65px)}.left{transform:rotateY(-90deg) translateZ(65px)}.top{transform:rotateX(90deg) translateZ(65px)}.bottom{transform:rotateX(-90deg) translateZ(65px)}
+@keyframes spin{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(340deg) rotateY(360deg)}}
+.scene:before,.scene:after{content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(255,62,170,.3);border-radius:50%;transform:rotateX(70deg);box-shadow:0 0 25px rgba(255,62,170,.13)}.scene:after{width:280px;height:280px;border-color:rgba(72,245,255,.2);transform:rotateY(70deg)}
+.giftarea{text-align:center;padding:25px}.gift{font-size:6rem;filter:drop-shadow(0 0 22px rgba(255,62,170,.55));display:inline-block;animation:bob 2.5s ease-in-out infinite;cursor:pointer;user-select:none}
+@keyframes bob{50%{transform:translateY(-12px) rotate(3deg)}}
+.gift.open{animation:pop .6s forwards}@keyframes pop{50%{transform:scale(1.3) rotate(10deg)}100%{transform:scale(0);opacity:0}}
+.giftmsg{border:1px solid rgba(255,62,170,.4);background:rgba(255,62,170,.07);padding:24px;border-radius:12px;margin-top:20px}
+.celebrate{position:fixed;inset:0;z-index:20;background:rgba(4,6,15,.94);display:grid;place-items:center;padding:22px;text-align:center}
+.celebrate h1{color:var(--cyan);text-shadow:0 0 28px var(--cyan),3px 0 var(--pink)}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:21}
+.footer{text-align:center;color:#647b94;font-size:.85rem;margin-top:70px;letter-spacing:.08em}
+.progress{height:3px;background:#142033;position:fixed;top:0;left:0;right:0;z-index:30}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--pink))}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111c32;border:1px solid var(--cyan);padding:12px 18px;border-radius:9px;z-index:40;opacity:0;transition:.25s;pointer-events:none}
+#toast.show{opacity:1}
+@media(max-width:600px){.inputline{flex-direction:column}button{width:100%}.topbar{padding:14px}.scene{height:260px}.termout{height:200px}}
+</style>
+</head>
+<body>
+<canvas id="matrix"></canvas><div class="scanlines"></div><div class="progress"><span id="progress"></span></div>
+<section id="login" class="screen">
+ <div class="wrap panel">
+  <i class="corner tl"></i><i class="corner br"></i>
+  <div class="brand">ALDA // PROJECT 01</div>
+  <p class="kicker">RESTRICTED ACCESS · CLASSIFIED</p>
+  <h1 class="glitch">ACCESS<br>DENIED<span style="color:var(--pink)">_</span></h1>
+  <p>Sebuah pengalaman rahasia telah disiapkan untuk satu orang. Masukkan kode akses untuk melanjutkan.</p>
+  <div class="inputline"><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="PIN akses"><button id="loginBtn">UNLOCK SYSTEM ↗</button></div>
+  <div id="loginError" class="error" role="alert"></div>
+  <div class="brand" style="opacity:.5;font-size:.58rem">SECURE CHANNEL // 0810 PROTOCOL</div>
+ </div>
+</section>
+
+<div id="app" class="hidden">
+ <header class="topbar"><div class="brand">ALDA <span style="color:var(--pink)">//</span> PROJECT 01</div><div class="status">● SYSTEM ONLINE</div><button class="ghost" id="musicBtn" style="width:auto;padding:9px 12px">♫ SOUND: OFF</button></header>
+ <main>
+  <section class="hero">
+   <div class="sub">ACCESS GRANTED · WELCOME, ALDA</div>
+   <h1 class="glitch">THE SECRET<br>EXPERIENCE</h1>
+   <p>Hari ini sistem punya satu misi spesial: merayakan seseorang yang kehadirannya layak mendapatkan satu halaman penuh kejutan.</p>
+   <button id="startBtn">MULAI MISI ↓</button>
+  </section>
+
+  <section id="mission" class="panel">
+   <div class="kicker">01 / MISSION BRIEF</div><h2>MISSION: BIRTHDAY</h2>
+   <p>Halo, Alda Surya Amelia. Selamat datang di ruang kecil yang dibuat khusus untuk hari istimewamu. Tidak ada misi sulit di sini—cukup nikmati setiap kejutan sampai akhir.</p>
+   <div class="grid">
+    <div class="card"><small>OBJECTIVE 01</small><h3>LEVEL UP</h3><p>Semoga tahun baru dalam hidupmu membawa pengalaman baru dan hal-hal baik.</p></div>
+    <div class="card"><small>OBJECTIVE 02</small><h3>COLLECT MOMENTS</h3><p>Kumpulkan momen yang membuatmu tersenyum, tertawa, dan bangga pada diri sendiri.</p></div>
+    <div class="card"><small>OBJECTIVE 03</small><h3>KEEP SHINING</h3><p>Tetap jadi dirimu sendiri. Versi terbaikmu tidak harus sama dengan siapa pun.</p></div>
+   </div>
+  </section>
+
+  <section style="margin-top:65px">
+   <div class="kicker">02 / SYSTEM CONSOLE</div><h2>TERMINAL INTERAKTIF</h2>
+   <p>Ketik perintah atau tekan salah satu shortcut. Terminal ini menyimpan beberapa pesan rahasia.</p>
+   <div class="terminal">
+    <div class="termhead"><span>ALDA_OS // TERMINAL V3.0</span><span>● LIVE</span></div>
+    <div id="termout" class="termout">ALDA_OS [version 3.0.8]\nConnection established...\nKetik "help" untuk melihat daftar perintah.\n\n</div>
+    <div class="termrow"><span>></span><input id="cmd" placeholder="ketik perintah di sini..." autocomplete="off" aria-label="Perintah terminal"></div>
+   </div>
+   <div class="cmds"><button class="ghost cmd" data-cmd="help">HELP</button><button class="ghost cmd" data-cmd="profile">PROFILE</button><button class="ghost cmd" data-cmd="birthday">BIRTHDAY</button><button class="ghost cmd" data-cmd="surprise">SURPRISE</button><button class="ghost cmd" data-cmd="secret">SECRET</button></div>
+  </section>
+
+  <section style="margin-top:65px" class="panel">
+   <div class="kicker">03 / OBJECT LAB</div><h2>OBJEK 3D INTERAKTIF</h2>
+   <p>Sebuah artefak digital sedang aktif. Arahkan kursor atau sentuh objek untuk mengubah putarannya.</p>
+   <div class="scene" id="scene"><div class="cube" id="cube"><div class="face front">ALDA</div><div class="face back">LEVEL UP</div><div class="face right">✨</div><div class="face left">2026</div><div class="face top">★</div><div class="face bottom">YOU</div></div></div>
+   <div style="text-align:center"><button id="spinBtn">BOOST ROTATION ↻</button></div>
+  </section>
+
+  <section style="margin-top:65px" class="panel">
+   <div class="kicker">04 / SECURITY CHALLENGE</div><h2>MINI GAME: TEBAK KODE</h2>
+   <p>Ada kode rahasia 3 digit. Tebak kodenya untuk membuka satu petunjuk tambahan. Petunjuk: angka ini adalah jumlah huruf dari kata "ALDA" ditambah angka favorit yang sering muncul di sistem.</p>
+   <div class="inputline"><input id="guess" inputmode="numeric" maxlength="3" placeholder="000" aria-label="Tebak kode"><button id="guessBtn">CHECK CODE</button></div>
+   <p id="guessResult" class="error" aria-live="polite"></p>
+  </section>
+
+  <section style="margin-top:65px" class="panel">
+   <div class="kicker">05 / MYSTERY DROP</div><h2>UNLOCK THE GIFT</h2>
+   <p>Hadiah terakhir masih terkunci. Ketuk kotak misteri di bawah untuk membuka pesan yang disembunyikan.</p>
+   <div class="giftarea"><div id="gift" class="gift" role="button" tabindex="0" aria-label="Buka kotak hadiah">🎁</div><div id="giftMsg" class="giftmsg hidden"><div class="kicker">MESSAGE DECRYPTED</div><h3>YOU DESERVE GOOD THINGS.</h3><p>Semoga langkahmu selalu dimudahkan, rezekimu diluaskan, kesehatan dan kebahagiaan menemanimu, dan semua hal yang sedang kamu perjuangkan menemukan jalannya. Semoga semesta tidak pernah membiarkan kamu bersedih. Jangan lupa menikmati prosesnya juga.</p><button id="finalBtn" class="pink">AKTIFKAN FINAL CELEBRATION ✦</button></div></div>
+  </section>
+  <div class="footer">END OF TRANSMISSION · MADE WITH GOOD INTENTIONS<br>ALDA // PROJECT 01 · VERSION 3.0<br><span style="display:inline-block;margin-top:12px;color:#48f5ff;font-family:Orbitron,sans-serif;font-size:.68rem;letter-spacing:.2em">CREATE BY EPNA</span></div>
+ </main>
+</div>
+
+<div id="celebrate" class="celebrate hidden"><canvas id="fx"></canvas><div style="position:relative;z-index:22;max-width:750px"><div class="brand">MISSION COMPLETE · 100%</div><h1>HAPPY<br>BIRTHDAY, ALDA!</h1><p>Selamat ulang tahun, Alda Surya Amelia! Semoga tahun ini penuh kabar baik, kesempatan baru, orang-orang tulus, dan alasan untuk terus tersenyum. Semoga semesta tidak pernah membiarkan kamu bersedih. Terus melangkah dan bersinar dengan caramu sendiri. ✨</p><button id="againBtn" class="pink">REPLAY CELEBRATION</button><button id="closeBtn" class="ghost">KEMBALI KE WEBSITE</button></div></div>
+<div id="toast"></div>
+<script>
+/* NOTE: PIN on a static GitHub Pages site is a playful gate, not real security. */
+const ACCESS_PIN = "0810";
+const $ = id => document.getElementById(id);
+const toast = (msg)=>{const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)};
+function unlock(){if($('pin').value===ACCESS_PIN){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('loginError').textContent='';window.scrollTo(0,0);toast('ACCESS GRANTED. Welcome, Alda.');}else{$('loginError').textContent='ACCESS DENIED — kode belum tepat. Coba lagi.';$('pin').value='';}}
+$('loginBtn').addEventListener('click',unlock);$('pin').addEventListener('keydown',e=>{if(e.key==='Enter')unlock();});
+$('startBtn').onclick=()=>$('mission').scrollIntoView({behavior:'smooth'});
+// Matrix rain background
+const mc=$('matrix'),mctx=mc.getContext('2d');let drops=[];
+function resizeMatrix(){mc.width=innerWidth;mc.height=innerHeight;drops=Array(Math.ceil(mc.width/18)).fill(1)}
+addEventListener('resize',resizeMatrix);resizeMatrix();
+setInterval(()=>{mctx.fillStyle='rgba(7,9,20,.09)';mctx.fillRect(0,0,mc.width,mc.height);mctx.fillStyle='#48f5ff';mctx.font='14px monospace';drops.forEach((y,i)=>{mctx.fillText(Math.random()>.5?'1':'0',i*18,y*18);if(y*18>mc.height&&Math.random()>.975)drops[i]=0;drops[i]++;});},55);
+// Terminal
+const output=$('termout');
+function print(line){output.textContent+=line+'\n';output.scrollTop=output.scrollHeight;}
+function command(raw){const c=raw.trim().toLowerCase();if(!c)return;print('> '+raw);const answers={
+help:'COMMANDS AVAILABLE:\\nhelp — daftar perintah\\nprofile — data target\\nbirthday — pesan hari spesial\\nsurprise — petunjuk hadiah\\nsecret — pesan rahasia\\nclear — bersihkan terminal',
+profile:'TARGET PROFILE\\nName: Alda Surya Amelia\\nStatus: LEGENDARY HUMAN\\nSpecial day: TODAY\\nSystem note: keep being awesome.',
+birthday:'HAPPY BIRTHDAY, ALDA!\\nSemoga hal-hal baik datang dari arah yang tidak disangka-sangka. Semoga semua rencana baikmu bertemu waktunya.',
+surprise:'SUPPLY DROP LOCATED.\\nSatu hadiah sedang menunggu di bagian MYSTERY DROP. Selesaikan mini game jika ingin membuka petunjuk ekstra.',
+secret:'SECRET MESSAGE:\\nTidak semua hal hebat harus terlihat ramai. Kadang cukup jadi pribadi yang terus bertumbuh, berani mencoba, dan tetap baik hati.',
+clear:'__CLEAR__'};
+if(answers[c]==='__CLEAR__'){output.textContent='ALDA_OS [version 3.0.8]\\nTerminal cleared.\\n';return;}print(answers[c]||'UNKNOWN COMMAND. Ketik "help" untuk melihat perintah yang tersedia.');}
+$('cmd').addEventListener('keydown',e=>{if(e.key==='Enter'){command(e.target.value);e.target.value='';}});
+document.querySelectorAll('.cmd').forEach(b=>b.onclick=()=>command(b.dataset.cmd));
+// 3D controls
+let rot=0;$('spinBtn').onclick=()=>{rot+=180;$('cube').style.animationDuration='2s';$('cube').style.transform=`rotateX(${rot}deg) rotateY(${rot+180}deg)`;toast('ROTATION BOOSTED');setTimeout(()=>$('cube').style.transform='',1300);};
+let dragging=false,lastX=0,lastY=0,rx=-20,ry=0;const cube=$('cube');
+$('scene').addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;$('scene').setPointerCapture(e.pointerId);});
+$('scene').addEventListener('pointermove',e=>{if(!dragging)return;ry+=(e.clientX-lastX)*.7;rx-=(e.clientY-lastY)*.7;lastX=e.clientX;lastY=e.clientY;cube.style.animation='none';cube.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;});
+$('scene').addEventListener('pointerup',()=>dragging=false);$('scene').addEventListener('pointercancel',()=>dragging=false);
+// Mini game: code = 4 letters + 6 as system's recurring digit.
+$('guessBtn').onclick=()=>{const v=$('guess').value.trim();if(v==='406'){$('guessResult').textContent='ACCESS CODE ACCEPTED! Petunjuk terbuka: hadiah terbaik adalah doa baik dan harapan tulus.';toast('BONUS CLUE UNLOCKED');}else $('guessResult').textContent='Belum tepat. Coba lagi!';};
+$('guess').addEventListener('keydown',e=>{if(e.key==='Enter')$('guessBtn').click();});
+// Gift
+function openGift(){if($('gift').classList.contains('open'))return;$('gift').classList.add('open');setTimeout(()=>{$('gift').classList.add('hidden');$('giftMsg').classList.remove('hidden');$('giftMsg').scrollIntoView({behavior:'smooth',block:'center'});},450);}
+$('gift').onclick=openGift;$('gift').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift();}};
+// Music synth — original ambient tones, no external audio files.
+let audioCtx=null,musicOn=false,oscillators=[];
+function startMusic(){audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();const master=audioCtx.createGain();master.gain.value=.035;master.connect(audioCtx.destination);[110,164.81,220].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=i===1?'triangle':'sine';o.frequency.value=f;g.gain.value=i===0?.35:.16;o.connect(g);g.connect(master);o.start();oscillators.push(o);});musicOn=true;$('musicBtn').textContent='♫ SOUND: ON';}
+function stopMusic(){oscillators.forEach(o=>{try{o.stop()}catch(e){}});oscillators=[];musicOn=false;$('musicBtn').textContent='♫ SOUND: OFF';}
+$('musicBtn').onclick=()=>{if(musicOn)stopMusic();else startMusic();};
+$('finalBtn').onclick=()=>{$('celebrate').classList.remove('hidden');fireworks();};
+$('againBtn').onclick=()=>{fireworks();toast('CELEBRATION REPLAYED');};
+$('closeBtn').onclick=()=>$('celebrate').classList.add('hidden');
+// Fireworks/confetti
+let fxFrame=null;
+function fireworks(){const c=$('fx'),ctx=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;let bits=[];for(let i=0;i<190;i++){bits.push({x:Math.random()*c.width,y:c.height*.25+Math.random()*c.height*.45,vx:(Math.random()-.5)*7,vy:(Math.random()-.8)*8,life:70+Math.random()*50,h:Math.random()*360,size:2+Math.random()*3});}
+cancelAnimationFrame(fxFrame);function draw(){ctx.clearRect(0,0,c.width,c.height);bits.forEach(b=>{ctx.fillStyle=`hsla(${b.h},100%,65%,${Math.max(0,b.life/100)})`;ctx.fillRect(b.x,b.y,b.size,b.size);b.x+=b.vx;b.y+=b.vy;b.vy+=.08;b.life--;});bits=bits.filter(b=>b.life>0);if(bits.length)fxFrame=requestAnimationFrame(draw);}draw();}
+addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;$('progress').style.width=(max>0?scrollY/max*100:0)+'%';});
+</script>
+</body></html>
